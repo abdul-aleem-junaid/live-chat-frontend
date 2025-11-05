@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Send, Paperclip, Smile } from "lucide-react";
+import { Send } from "lucide-react";
 import {
   useMutation,
   useQueryClient,

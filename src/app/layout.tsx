@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   title: "Live Chat",
   description:
     "Live Chat is a real-time chat application. It allows users to chat with each other in real-time.",
+  icons: {
+    icon: "/images/logo.png",
+  },
 };
 
 export default function RootLayout({
