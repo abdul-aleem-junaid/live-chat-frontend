@@ -16,7 +16,7 @@ import { Label } from "@/app/components/ui/label";
 import { Input } from "@/app/components/ui/input";
 import { Button } from "@/app/components/ui/button";
 import { ROUTES } from "@/app/config";
-import { UserData } from "@/app/types";
+import { SignUpFormData } from "@/app/types";
 import api from "@/app/lib/axios-instance";
 import toast from "react-hot-toast";
 import { useMutation } from "@tanstack/react-query";
@@ -31,7 +31,7 @@ export default function SignUpPage() {
     isPending: isLoading,
     error,
   } = useMutation({
-    mutationFn: (data: UserData) =>
+    mutationFn: (data: SignUpFormData) =>
       api.post("/user/signup", {
         username: data.username,
         password: data.password,
@@ -41,7 +41,9 @@ export default function SignUpPage() {
       toast.success("Account created successfully!");
       router.push(ROUTES.SIGN_IN);
     },
-    onError: (error: Error & { response?: { data?: { message?: string } } }) => {
+    onError: (
+      error: Error & { response?: { data?: { message?: string } } }
+    ) => {
       const message = error.response?.data?.message || "Something went wrong";
       toast.error(message);
     },
@@ -51,9 +53,9 @@ export default function SignUpPage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<UserData>();
+  } = useForm<SignUpFormData>();
 
-  const handleFormSubmit = async (data: UserData) => {
+  const handleFormSubmit = async (data: SignUpFormData) => {
     await mutate(data);
   };
 
@@ -188,7 +190,11 @@ export default function SignUpPage() {
 
               {error && (
                 <div className="p-3 rounded-md bg-red-900/20 border border-red-800">
-                  <p className="text-sm text-red-400">{error}</p>
+                  <p className="text-sm text-red-400">
+                    {error instanceof Error
+                      ? error.message
+                      : "Something went wrong"}
+                  </p>
                 </div>
               )}
 

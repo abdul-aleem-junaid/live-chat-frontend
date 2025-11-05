@@ -17,9 +17,9 @@ import { Input } from "@/app/components/ui/input";
 import { Button } from "@/app/components/ui/button";
 import { ROUTES } from "@/app/config";
 import { signIn } from "next-auth/react";
-import { UserData } from "@/app/types";
 import toast from "react-hot-toast";
 import useRedirectIfLoggedIn from "@/app/lib/redirect";
+import { SignInFormData } from "@/app/types";
 
 export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -30,9 +30,9 @@ export default function SignInPage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<UserData>();
+  } = useForm<SignInFormData>();
 
-  const handleFormSubmit = async (body: UserData) => {
+  const handleFormSubmit = async (body: SignInFormData) => {
     setIsLoading(true);
     try {
       const result = await signIn("credentials", {

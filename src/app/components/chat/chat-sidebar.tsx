@@ -283,7 +283,12 @@ export function ChatSidebar({
               Failed to load chats
             </h3>
             <p className="text-slate-400 text-sm text-center">
-              {error instanceof Error ? error.message : "Something went wrong"}
+              {(() => {
+                if (error instanceof Error) {
+                  return (error as any)?.response?.data?.message || error.message;
+                }
+                return "Something went wrong";
+              })()}
             </p>
             <Button
               onClick={() =>
